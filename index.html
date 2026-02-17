@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    Raheem Travelling Agency — Interactive Prototype
+    Stage 2: HTML Structure only (CSS + JS will be added in later stages)
+  -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Raheem Travelling Agency — 0 stress planning for holidays and relocation." />
+
+  <title>Raheem Travelling Agency | Enjoying life with Mr Raheem</title>
+
+  <!-- CSS (Stage 3 will fill this file) -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- JS (Stage 4 will fill this file) -->
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <!-- Skip link helps keyboard users jump to main content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       HEADER / NAVIGATION
+  ========================== -->
+  <header class="site-header" id="top" role="banner">
+    <div class="container header-inner">
+      <!-- Brand -->
+      <a class="brand" href="#top" aria-label="Raheem Travelling Agency home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-name">Raheem</span>
+      </a>
+
+      <!-- Mobile menu toggle (JS will control aria-expanded + hidden state) -->
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        id="navToggleBtn"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <!-- Primary navigation -->
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation" hidden>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#packages">Packages</a></li>
+          <li><a class="nav-link" href="#build-trip">Build a Trip</a></li>
+          <li><a class="nav-link" href="#gallery">Past Trips</a></li>
+          <li><a class="nav-link" href="#trust">Reviews & Trust</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Header CTA buttons -->
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="#build-trip" id="headerQuoteBtn">Request a Quote</a>
+          <a
+            class="btn btn-solid"
+            href="#"
+            id="headerWhatsAppBtn"
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+  <main id="main" class="site-main" role="main">
+    <!-- =========================
+         HERO
+    ========================== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-kicker">Oguntolu, Lagos • Serving Nigeria, worldwide departures</p>
+          <h1 class="hero-title" id="heroTitle">
+            0 stress planning for holidays & relocation.
+          </h1>
+          <p class="hero-subtitle">
+            <strong>Raheem Travelling Agency</strong> — Enjoying life with Mr Raheem.
+            We take care of everything: flights, hotels, tours, visa guidance, insurance, airport pickup, and custom itineraries.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#build-trip" id="heroQuoteBtn">Request a Quote</a>
+            <a
+              class="btn btn-ghost"
+              href="#"
+              id="heroWhatsAppBtn"
+              target="_blank"
+              rel="noopener"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          <ul class="hero-badges" aria-label="Highlights">
+            <li class="badge">Luxury</li>
+            <li class="badge">Budget</li>
+            <li class="badge">Adventure</li>
+            <li class="badge">Always open</li>
+          </ul>
+        </div>
+
+        <!-- Decorative panel (CSS will style this as a premium visual block) -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <p class="hero-card-label">Popular destinations</p>
+            <ul class="hero-destinations">
+              <li>Dubai</li>
+              <li>UK</li>
+              <li>Morocco</li>
+              <li>Cape Town</li>
+              <li>USA</li>
+              <li>Canada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PACKAGES (CATALOG)
+    ========================== -->
+    <section class="section packages" id="packages" aria-labelledby="packagesTitle">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="packagesTitle">Holiday Packages</h2>
+          <p class="section-subtitle">
+            Browse destinations, open a package, and request a quote. No prices shown — we tailor to your budget.
+          </p>
+        </header>
+
+        <!-- Filters + search -->
+        <div class="packages-controls" role="region" aria-label="Package filters">
+          <div class="chip-row" role="group" aria-label="Travel style filters">
+            <!-- JS will toggle aria-pressed and filter results -->
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="luxury" aria-pressed="false">Luxury</button>
+            <button class="chip" type="button" data-filter="budget" aria-pressed="false">Budget</button>
+            <button class="chip" type="button" data-filter="adventure" aria-pressed="false">Adventure</button>
+          </div>
+
+          <div class="search-field">
+            <label class="sr-only" for="packageSearch">Search destination</label>
+            <input
+              id="packageSearch"
+              class="input"
+              type="search"
+              placeholder="Search: Dubai, UK, Morocco…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Package cards grid (JS will render cards here) -->
+        <div class="grid packages-grid" id="packagesGrid" aria-live="polite">
+          <!-- Example skeleton (JS will replace) -->
+          <article class="card card-skeleton" aria-hidden="true">
+            <div class="skeleton-block"></div>
+            <div class="skeleton-lines">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line short"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         BUILD-A-TRIP (WIZARD)
+    ========================== -->
+    <section class="section build-trip" id="build-trip" aria-labelledby="buildTripTitle">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="buildTripTitle">Build a Trip</h2>
+          <p class="section-subtitle">
+            Choose destination → add-ons → reserve/contact. We’ll respond fast with a tailored quote.
+          </p>
+        </header>
+
+        <!-- Wizard container -->
+        <div class="wizard" role="region" aria-label="Trip builder form">
+          <!-- Progress -->
+          <div class="wizard-progress" aria-hidden="true">
+            <div class="wizard-progress-bar" id="wizardProgressBar"></div>
+          </div>
+
+          <!-- Wizard steps (JS will show one at a time) -->
+          <form class="wizard-form" id="quoteForm" novalidate>
+            <!-- Hidden metadata for Formspree -->
+            <input type="hidden" name="source" value="Raheem Travel Prototype" />
+            <input type="hidden" name="submitted_at" id="submittedAt" value="" />
+
+            <!-- Step 1 -->
+            <fieldset class="wizard-step" data-step="1">
+              <legend class="wizard-legend">Trip basics</legend>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="destination">Destination</label>
+                  <select id="destination" name="destination" class="input" required>
+                    <option value="">Select a destination</option>
+                    <option value="Dubai">Dubai</option>
+                    <option value="UK">UK</option>
+                    <option value="Morocco">Morocco</option>
+                    <option value="South Africa - Cape Town">South Africa (Cape Town)</option>
+                    <option value="USA">USA</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <p class="field-hint">If “Other”, type the destination in notes later.</p>
+                </div>
+
+                <div class="field">
+                  <label for="departureCity">Departure city (Nigeria)</label>
+                  <input
+                    id="departureCity"
+                    name="departure_city"
+                    class="input"
+                    type="text"
+                    placeholder="e.g., Lagos, Abuja"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="travelDates">Travel dates</label>
+                  <input
+                    id="travelDates"
+                    name="travel_dates"
+                    class="input"
+                    type="text"
+                    placeholder="e.g., 12 Mar – 18 Mar"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="travelers">Number of travelers</label>
+                  <input
+                    id="travelers"
+                    name="travelers"
+                    class="input"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="e.g., 2"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="budgetRange">Budget range (₦)</label>
+                  <input
+                    id="budgetRange"
+                    name="budget_range"
+                    class="input"
+                    type="text"
+                    placeholder="e.g., ₦800k – ₦1.5m"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="travelStyle">Travel style</label>
+                  <select id="travelStyle" name="travel_style" class="input" required>
+                    <option value="">Select style</option>
+                    <option value="Luxury">Luxury</option>
+                    <option value="Budget">Budget</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Mixed">Mixed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <button class="btn btn-solid" type="button" data-next>Next</button>
+              </div>
+            </fieldset>
+
+            <!-- Step 2 -->
+            <fieldset class="wizard-step" data-step="2" hidden>
+              <legend class="wizard-legend">Select add-ons</legend>
+              <p class="wizard-help">Choose everything you want us to handle.</p>
+
+              <div class="addon-grid" role="group" aria-label="Add-ons">
+                <!-- JS will read these checkboxes -->
+                <label class="addon">
+                  <input type="checkbox" name="addons" value="Flights" />
+                  <span>Flights</span>
+                </label>
+
+                <label class="addon">
+                  <input type="checkbox" name="addons" value="Hotel" />
+                  <span>Hotel</span>
+                </label>
+
+                <label class="addon">
+                  <input type="checkbox" name="addons" value="Tours/Activities" />
+                  <span>Tours / Activities</span>
+                </label>
+
+                <label class="addon">
+                  <input type="checkbox" name="addons" value="Visa guidance" />
+                  <span>Visa guidance</span>
+                </label>
+
+                <label class="addon">
+                  <input type="checkbox" name="addons" value="Travel insurance" />
+                  <span>Travel insurance</span>
+                </label>
+
+                <label class="addon">
+                  <input type="checkbox" name="addons" value="Airport pickup" />
+                  <span>Airport pickup</span>
+                </label>
+
+                <label class="addon">
+                  <input type="checkbox" name="addons" value="Custom itinerary" />
+                  <span>Custom itinerary</span>
+                </label>
+              </div>
+
+              <div class="wizard-actions">
+                <button class="btn btn-ghost" type="button" data-back>Back</button>
+                <button class="btn btn-solid" type="button" data-next>Next</button>
+              </div>
+            </fieldset>
+
+            <!-- Step 3 -->
+            <fieldset class="wizard-step" data-step="3" hidden>
+              <legend class="wizard-legend">Personalize the trip</legend>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="interests">Interests</label>
+                  <input
+                    id="interests"
+                    name="interests"
+                    class="input"
+                    type="text"
+                    placeholder="e.g., shopping, beaches, food, nightlife"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="passportStatus">Passport status</label>
+                  <select id="passportStatus" name="passport_status" class="input" required>
+                    <option value="">Select status</option>
+                    <option value="I have a valid passport">I have a valid passport</option>
+                    <option value="Passport expired / expiring soon">Passport expired / expiring soon</option>
+                    <option value="I don’t have a passport yet">I don’t have a passport yet</option>
+                  </select>
+                </div>
+
+                <div class="field field-full">
+                  <label for="notes">Notes</label>
+                  <textarea
+                    id="notes"
+                    name="notes"
+                    class="input textarea"
+                    rows="4"
+                    placeholder="Any extra details? (e.g., preferred hotel, kids, relocation, special requests)"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Contact info -->
+              <div class="field-grid">
+                <div class="field">
+                  <label for="fullName">Full name</label>
+                  <input id="fullName" name="full_name" class="input" type="text" placeholder="Your name" required />
+                </div>
+
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" class="input" type="tel" placeholder="e.g., 080..." required />
+                </div>
+
+                <div class="field field-full">
+                  <label for="email">Email (optional)</label>
+                  <input id="email" name="email" class="input" type="email" placeholder="name@email.com" />
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <button class="btn btn-ghost" type="button" data-back>Back</button>
+                <button class="btn btn-solid" type="submit" id="submitQuoteBtn">
+                  Request Quote
+                </button>
+              </div>
+
+              <!-- Inline form feedback region for screen readers -->
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         TRUST (REVIEWS + CERTS + PARTNERS)
+    ========================== -->
+    <section class="section trust" id="trust" aria-labelledby="trustTitle">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="trustTitle">Reviews & Trust</h2>
+          <p class="section-subtitle">
+            Real trips. Real people. Verified planning. (Prototype placeholders — you can replace with real assets later.)
+          </p>
+        </header>
+
+        <div class="trust-grid">
+          <!-- Reviews -->
+          <div class="trust-block" aria-label="Customer reviews">
+            <h3 class="trust-heading">Customer reviews</h3>
+
+            <div class="reviews" id="reviewsCarousel" tabindex="0" aria-roledescription="carousel">
+              <!-- JS will render review cards here -->
+              <article class="review-card">
+                <p class="review-text">“Smooth process from start to finish. No stress at all.”</p>
+                <p class="review-meta"><strong>— Aisha</strong>, Lagos</p>
+              </article>
+            </div>
+
+            <div class="reviews-controls" aria-label="Reviews controls">
+              <button class="btn btn-ghost btn-sm" type="button" id="prevReviewBtn">Prev</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="nextReviewBtn">Next</button>
+            </div>
+          </div>
+
+          <!-- Certifications -->
+          <div class="trust-block" aria-label="Certifications">
+            <h3 class="trust-heading">Certifications</h3>
+            <ul class="badge-list">
+              <li class="trust-badge" aria-label="Certification badge">IATA (placeholder)</li>
+              <li class="trust-badge" aria-label="Certification badge">Local registry (placeholder)</li>
+              <li class="trust-badge" aria-label="Certification badge">Verified partner (placeholder)</li>
+            </ul>
+          </div>
+
+          <!-- Partners -->
+          <div class="trust-block" aria-label="Partners">
+            <h3 class="trust-heading">Partner airlines & hotels</h3>
+            <ul class="partner-logos" aria-label="Partner list">
+              <li class="partner-pill">Airline Partner</li>
+              <li class="partner-pill">Hotel Partner</li>
+              <li class="partner-pill">Tour Partner</li>
+              <li class="partner-pill">Insurance Partner</li>
+            </ul>
+            <p class="trust-note">
+              Replace these placeholders with real partner logos later.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PAST TRIPS GALLERY
+    ========================== -->
+    <section class="section gallery" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="galleryTitle">Past Trips</h2>
+          <p class="section-subtitle">
+            A quick look at experiences we plan. (Prototype images will be styled placeholders.)
+          </p>
+        </header>
+
+        <!-- Gallery grid: JS can open a lightbox modal -->
+        <div class="grid gallery-grid" id="galleryGrid" aria-live="polite">
+          <!-- Placeholder tiles (CSS will make them look like images) -->
+          <button class="gallery-item" type="button" data-gallery="Dubai skyline" aria-label="Open Dubai skyline"></button>
+          <button class="gallery-item" type="button" data-gallery="London city" aria-label="Open London city"></button>
+          <button class="gallery-item" type="button" data-gallery="Morocco desert" aria-label="Open Morocco desert"></button>
+          <button class="gallery-item" type="button" data-gallery="Cape Town coast" aria-label="Open Cape Town coast"></button>
+          <button class="gallery-item" type="button" data-gallery="New York" aria-label="Open New York"></button>
+          <button class="gallery-item" type="button" data-gallery="Canada nature" aria-label="Open Canada nature"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title" id="contactTitle">Contact</h2>
+          <p class="section-subtitle">
+            We’re always open. Use the quote form above or WhatsApp for fast response.
+          </p>
+        </header>
+
+        <div class="contact-card">
+          <dl class="contact-list">
+            <div>
+              <dt>Location</dt>
+              <dd>Oguntolu, Lagos, Nigeria</dd>
+            </div>
+            <div>
+              <dt>Coverage</dt>
+              <dd>Nigeria only • Worldwide departures</dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a href="#" id="contactWhatsAppLink" target="_blank" rel="noopener">Chat on WhatsApp</a></dd>
+            </div>
+          </dl>
+
+          <p class="contact-note">
+            Prefer browsing? Head back to <a href="#packages">Packages</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo"><strong>Raheem</strong></p>
+        <p class="footer-tagline">Enjoying life with Mr Raheem • 0 stress planning</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#packages">Packages</a>
+        <a href="#build-trip">Build a Trip</a>
+        <a href="#gallery">Past Trips</a>
+        <a href="#trust">Reviews & Trust</a>
+      </nav>
+
+      <p class="footer-meta">
+        © <span id="year"></span> Raheem Travelling Agency • Built for prototype demo
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================
+       MODALS (hidden by default)
+       JS will handle:
+       - open/close
+       - focus trap
+       - escape key close
+  ========================== -->
+
+  <!-- Package details modal -->
+  <div class="modal" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="packageModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-panel" role="document">
+      <div class="modal-header">
+        <h3 class="modal-title" id="packageModalTitle">Package title</h3>
+        <button class="modal-close" type="button" aria-label="Close dialog" data-close-modal>×</button>
+      </div>
+
+      <div class="modal-body" id="packageModalBody">
+        <!-- JS injects package details here -->
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" data-close-modal>Close</button>
+        <a class="btn btn-solid" href="#build-trip" id="modalQuoteBtn">Request quote for this</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery lightbox modal -->
+  <div class="modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" hidden>
+    <div class="modal-backdrop" data-close-gallery></div>
+
+    <div class="modal-panel" role="document">
+      <div class="modal-header">
+        <h3 class="modal-title" id="galleryModalTitle">Gallery item</h3>
+        <button class="modal-close" type="button" aria-label="Close dialog" data-close-gallery>×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Styled placeholder "image" block -->
+        <div class="gallery-lightbox" id="galleryLightbox" aria-label="Selected trip photo placeholder"></div>
+        <p class="gallery-caption" id="galleryCaption"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" data-close-gallery>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation screen (will show after successful Formspree submission) -->
+  <section class="confirmation" id="confirmation" aria-labelledby="confirmationTitle" hidden>
+    <div class="container confirmation-inner">
+      <h2 id="confirmationTitle">Request received ✅</h2>
+      <p>
+        Thanks! We’ve received your quote request. You can also message us on WhatsApp with the summary below.
+      </p>
+
+      <div class="confirmation-card" id="confirmationSummary" aria-live="polite">
+        <!-- JS injects summary -->
+      </div>
+
+      <div class="confirmation-actions">
+        <a class="btn btn-solid" href="#" id="confirmationWhatsAppBtn" target="_blank" rel="noopener">
+          Send on WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#packages" id="backToPackagesBtn">Back to Packages</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
